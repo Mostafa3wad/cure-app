@@ -1,0 +1,74 @@
+import 'package:cure_app/core/di/injection_container.dart';
+import 'package:cure_app/core/extenstions/extenstions.dart';
+import 'package:cure_app/core/theme/app_colours.dart';
+import 'package:cure_app/core/theme/app_text_styles.dart';
+import 'package:cure_app/features/profile/presetation/cubit/profile_cubit.dart';
+import 'package:cure_app/features/profile/presetation/widgets/faqs_list_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class FaqsPage extends StatefulWidget {
+  const FaqsPage({super.key});
+
+  @override
+  State<FaqsPage> createState() => _FaqsPageState();
+}
+
+class _FaqsPageState extends State<FaqsPage> {
+  final ProfileCubit _profileCubit = sl<ProfileCubit>();
+  @override
+  void initState() {
+    super.initState();
+    _profileCubit.getFaqs();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider.value(
+      value: _profileCubit,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('FAQs', style: AppTextStyles.georgiaH3),
+          centerTitle: true,
+          backgroundColor: AppColours.backgroundcolor,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back_ios_new_rounded, size: 24.sp),
+            onPressed: () => context.pop(),
+          ),
+        ),
+        body: BlocBuilder<ProfileCubit, ProfileState>(
+          builder: (context, state) {
+            if (state is GetFaqsState) {
+              if (state.isLoading) {
+                return const Center(
+                  child: CircularProgressIndicator(
+                    color: AppColours.primarycolor,
+                  ),
+                );
+              } else if (state.data != null) {
+                return Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 16.h),
+                      FAQsListWidget(questions: state.data!),
+                    ],
+                  ),
+                );
+              } else {
+                return Center(child: Text(state.errorMessage ?? ''));
+              }
+            } else {
+              return const Center(
+                child: CircularProgressIndicator(
+                  color: AppColours.primarycolor,
+                ),
+              );
+            }
+          },
+        ),
+      ),
+    );
+  }
+}

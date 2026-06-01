@@ -1,0 +1,46 @@
+flutter_launcher_icons:
+  # 1. الصورة الأساسية (المشتركة بين iOS، Web، Windows، Mac)
+  image_path: "assets/icons/icon.png"
+
+  # =========================================================
+  # 2. إعدادات Android (لأيقونة تكيفية مثل الصورة المرفقة)
+  # =========================================================
+  android: true
+  min_sdk_android: 21
+
+  # الأيقونة التكيفية (Adaptive Icon)
+  # يجب توفير ملفين:
+  # - adaptive_icon_background.png (الخلفية الزرقاء في مثالك)
+  # - adaptive_icon_foreground.png (شكل القلب ورسم القلب الأبيض)
+  adaptive_icon_background: "assets/icons/background.png"
+  adaptive_icon_foreground: "assets/icons/foreground.png"
+
+  adaptive_icon_foreground_inset: 28
+
+  # إزالة أيقونة Android القديمة (launcher_icon) لضمان استخدام الأيقونة التكيفية
+  remove_original_android_icon: true
+
+  # =========================================================
+  # 3. إعدادات iOS (الأكثر بساطة)
+  # =========================================================
+  ios: true
+  # يفضل استخدام remove_alpha_ios: true إذا كانت الأيقونة الأساسية بها مساحات شفافة
+  remove_alpha_ios: true
+
+  # =========================================================
+  # 4. إعدادات المنصات الأخرى (كما قمت بتفعيلها)
+  # =========================================================
+  web:
+    generate: true
+    image_path: "assets/icons/icon.png" # استخدم المسار الموحد
+    background_color: "#1e40af" # لون خلفية الشعار (مثلاً أزرق داكن)
+    theme_color: "#1e40af" # لون شريط العنوان في المتصفح
+
+  windows:
+    generate: true
+    image_path: "assets/icons/icon.png"
+    icon_size: 48
+
+  macos:
+    generate: true
+    image_path: "assets/icons/icon.png"
